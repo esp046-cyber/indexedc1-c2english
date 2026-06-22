@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tech → Business Vocabulary · C1/C2 Flashcard Dictionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root[data-theme="dark"] {
+    --bg-primary:    #0d0f14;
+    --bg-surface:    #13161e;
+    --bg-card:       #191d28;
+    --bg-card-back:  #0f1820;
+    --border:        #252a38;
+    --border-accent: #2e3550;
+    --text-primary:  #e8eaf2;
+    --text-secondary:#8892b0;
+    --text-muted:    #4a5270;
+    --accent:        #5b8dee;
+    --accent-soft:   #1e2d55;
+    --accent-glow:   rgba(91,141,238,0.15);
+    --green:         #3ec98e;
+    --green-soft:    #0d2e20;
+    --amber:         #f5a623;
+    --amber-soft:    #2e200a;
+    --red:           #ef5564;
+    --red-soft:      #2e0e12;
+    --purple:        #a78bfa;
+    --purple-soft:   #1e1535;
+    --teal:          #22d3ee;
+    --teal-soft:     #082430;
+    --orange:        #fb923c;
+    --orange-soft:   #2e1508;
+    --shadow:        0 4px 24px rgba(0,0,0,0.5);
+    --shadow-card:   0 8px 40px rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"] {
+    --bg-primary:    #f0f2f8;
+    --bg-surface:    #f8f9fc;
+    --bg-card:       #ffffff;
+    --bg-card-back:  #f0f5ff;
+    --border:        #dde1ef;
+    --border-accent: #c4ccdf;
+    --text-primary:  #1a1f33;
+    --text-secondary:#4a5270;
+    --text-muted:    #9ba3bf;
+    --accent:        #3b6de8;
+    --accent-soft:   #dde8ff;
+    --accent-glow:   rgba(59,109,232,0.1);
+    --green:         #0fa669;
+    --green-soft:    #d8f5ec;
+    --amber:         #d97706;
+    --amber-soft:    #fef3c7;
+    --red:           #dc2626;
+    --red-soft:      #fee2e2;
+    --purple:        #7c3aed;
+    --purple-soft:   #ede9fe;
+    --teal:          #0891b2;
+    --teal-soft:     #cffafe;
+    --orange:        #ea580c;
+    --orange-soft:   #ffedd5;
+    --shadow:        0 2px 12px rgba(0,0,0,0.08);
+    --shadow-card:   0 6px 30px rgba(0,0,0,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ── Layout ── */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 60px 1fr;
+    grid-template-areas: "header header" "sidebar main";
+    min-height: 100vh;
+  }
+  @media (max-width: 900px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+      grid-template-areas: "header" "main";
+    }
+    .sidebar { display: none; }
+    .sidebar.open { display: flex; position: fixed; inset: 60px 0 0 0; z-index: 50; overflow-y: auto; }
+  }
+
+  /* ── Header ── */
+  .topbar {
+    grid-area: header;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+  .search-wrap {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.45rem 1rem 0.45rem 2.4rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+  .search-wrap input::placeholder { color: var(--text-muted); }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+  .topbar-right { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .hamburger { display: none; }
+  @media (max-width: 900px) { .hamburger { display: flex; } }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    grid-area: sidebar;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .progress-wrap { background: var(--border); border-radius: 100px; height: 6px; overflow: hidden; }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+  .sidebar-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 0 0.25rem;
+  }
+  .cat-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .cat-btn:hover { background: var(--bg-card); color: var(--text-primary); border-color: var(--border); }
+  .cat-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .cat-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .cat-count {
+    font-size: 0.7rem;
+    background: var(--border);
+    border-radius: 100px;
+    padding: 0.1rem 0.5rem;
+    font-weight: 500;
+  }
+  .cat-btn.active .cat-count { background: var(--accent); color: #fff; }
+
+  /* ── Main ── */
+  .main-area {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    overflow-y: auto;
+  }
+
+  /* ── Card Stage ── */
+  .card-stage { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .card-counter { font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+  .card-counter strong { color: var(--text-primary); }
+
+  .flip-container {
+    width: 100%;
+    max-width: 720px;
+    height: 430px;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+  @media (max-width: 640px) { .flip-container { height: 510px; } }
+
+  .flip-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .flip-container.flipped .flip-inner { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .card-front {
+    background: var(--bg-card);
+  }
+  .card-back {
+    background: var(--bg-card-back);
+    transform: rotateY(180deg);
+    border-color: var(--accent-soft);
+  }
+  [data-theme="dark"] .card-back { border-color: #1e3060; }
+
+  .card-face::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 18px 18px 0 0;
+  }
+  .card-front::before { background: var(--accent); }
+  .card-back::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    border: 1px solid;
+    width: fit-content;
+  }
+  .card-term {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .card-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .card-def-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+  .card-def {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    flex: 1;
+  }
+  .card-hint {
+    margin-top: auto;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .difficulty-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border: 1px solid var(--amber);
+    border-radius: 100px;
+    padding: 0.15rem 0.5rem;
+    text-transform: uppercase;
+  }
+
+  /* Back face */
+  .back-section { margin-bottom: 0.85rem; }
+  .back-section-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .back-translation {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+  .back-example {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-style: italic;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--accent);
+  }
+  .back-impact {
+    font-size: 0.825rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    background: var(--green-soft);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid;
+    border-color: var(--green);
+    opacity: 0.9;
+  }
+  [data-theme="light"] .back-impact { background: #e8faf3; border-color: #0fa669; }
+
+  /* ── Nav Buttons ── */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 720px;
+  }
+  .nav-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.825rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .nav-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-btn.primary:hover { opacity: 0.88; background: var(--accent); color: #fff; }
+  .nav-btn.mastered-btn { color: var(--green); border-color: var(--green); }
+  .nav-btn.mastered-btn:hover { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .nav-btn.mastered-btn.is-mastered { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .nav-btn.speak-btn { color: var(--purple); border-color: var(--purple); }
+  .nav-btn.speak-btn:hover { background: var(--purple-soft); color: var(--purple); }
+
+  /* ── Card Grid (browse mode) ── */
+  .view-toggle { display: flex; gap: 0.5rem; }
+  .view-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0.35rem 0.6rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .view-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .mini-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mini-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    transform: translateY(-2px);
+  }
+  .mini-card.mastered-card { border-color: var(--green); }
+  .mini-card.mastered-card::after {
+    content: '✓';
+    position: absolute;
+    top: 0.65rem;
+    right: 0.75rem;
+    width: 20px; height: 20px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #fff;
+    font-weight: 700;
+  }
+  .mini-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 14px 0 0 14px;
+  }
+  .mini-term {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+    padding-left: 0.5rem;
+  }
+  .mini-def {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding-left: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mini-cat {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    border: 1px solid;
+    width: fit-content;
+    margin-top: 0.6rem;
+    margin-left: 0.5rem;
+  }
+
+  /* No results */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+  }
+  .empty-state .big { font-size: 3rem; margin-bottom: 0.75rem; }
+  .empty-state p { font-size: 0.925rem; }
+
+  /* Mastered banner */
+  .master-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(62,201,142,0.4);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .master-toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Category color map */
+  .cat-ai      { --c: #5b8dee; --cs: #1e2d55; }
+  .cat-cloud   { --c: #22d3ee; --cs: #082430; }
+  .cat-data    { --c: #a78bfa; --cs: #1e1535; }
+  .cat-cyber   { --c: #ef5564; --cs: #2e0e12; }
+  .cat-dev     { --c: #3ec98e; --cs: #0d2e20; }
+  .cat-pm      { --c: #f5a623; --cs: #2e200a; }
+  .cat-infra   { --c: #fb923c; --cs: #2e1508; }
+  [data-theme="light"] .cat-ai      { --c: #3b6de8; --cs: #dde8ff; }
+  [data-theme="light"] .cat-cloud   { --c: #0891b2; --cs: #cffafe; }
+  [data-theme="light"] .cat-data    { --c: #7c3aed; --cs: #ede9fe; }
+  [data-theme="light"] .cat-cyber   { --c: #dc2626; --cs: #fee2e2; }
+  [data-theme="light"] .cat-dev     { --c: #0fa669; --cs: #d8f5ec; }
+  [data-theme="light"] .cat-pm      { --c: #d97706; --cs: #fef3c7; }
+  [data-theme="light"] .cat-infra   { --c: #ea580c; --cs: #ffedd5; }
+
+  .cat-tag-style {
+    color: var(--c);
+    background: var(--cs);
+    border-color: var(--c);
+  }
+  .cat-left-bar::before { background: var(--c); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-accent); }
+
+  /* Utility */
+  .flex-center { display: flex; align-items: center; justify-content: center; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+  .results-label { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* mobile sidebar */
+  @media (max-width: 900px) {
+    .sidebar {
+      flex-direction: column;
+      background: var(--bg-surface);
+      border-right: none;
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+  }
+
+  /* ── Quiz Mode ── */
+  .quiz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    border: 1px solid var(--purple);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .icon-btn.quiz-active { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+
+  /* ── Keyboard Help Modal ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-accent);
+    border-radius: 18px;
+    padding: 1.75rem;
+    width: min(460px, 92vw);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1.25rem;
+    align-items: center;
+  }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-accent);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    box-shadow: 0 2px 0 var(--border);
+    white-space: nowrap;
+  }
+  .key-desc { font-size: 0.82rem; color: var(--text-secondary); }
+  .modal-tip {
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Confetti ── */
+  .confetti-container {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 9999;
+    overflow: hidden;
+  }
+  @keyframes confetti-fall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+    80%  { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    border-radius: 2px;
+    animation: confetti-fall 2.8s ease-in forwards;
+  }
+
+  /* ── Difficult Flag Button ── */
+  .nav-btn.flag-btn { color: var(--amber); border-color: var(--amber); }
+  .nav-btn.flag-btn:hover { background: var(--amber-soft); }
+  .nav-btn.flag-btn.is-flagged { background: var(--amber-soft); }
+
+  /* ── Card Slide Animations ── */
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(32px); }
+    to   { opacity: 1; transform: translateX(0);    }
+  }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-32px); }
+    to   { opacity: 1; transform: translateX(0);     }
+  }
+  .slide-right .flip-inner { animation: slideInRight 0.22s ease; }
+  .slide-left  .flip-inner { animation: slideInLeft  0.22s ease; }
+
+  /* ── Session Stats ── */
+  .session-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 0.5rem;
+  }
+  .session-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+  .session-num  { font-size: 1.15rem; font-weight: 700; color: var(--teal); line-height: 1; }
+  .session-lbl  { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ════ TOPBAR ════ -->
+  <header class="topbar">
+    <div class="logo">Tech<span>→</span>Business <span style="opacity:0.4;font-weight:300">Dictionary</span></div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Search terms, definitions…" oninput="handleSearch()" />
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn hamburger" onclick="toggleSidebar()">☰ Filter</button>
+      <button class="icon-btn" onclick="setView('flash')" id="btnFlash">🃏 Flash</button>
+      <button class="icon-btn" onclick="setView('grid')" id="btnGrid">⊞ Browse</button>
+      <button class="icon-btn" id="quizModeBtn" onclick="toggleQuizMode()" title="Quiz Mode: see translation, guess the term">🎯 Quiz</button>
+      <button class="icon-btn" onclick="toggleHelp()" title="Keyboard shortcuts (?)">⌨️</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </header>
+
+  <!-- ════ SIDEBAR ════ -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-label" style="margin-bottom:0.75rem">Progress</div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--green)" id="statMastered">0</div>
+          <div class="stat-label">Mastered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--amber)" id="statFiltered">0</div>
+          <div class="stat-label">Filtered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--purple)" id="statPct">0%</div>
+          <div class="stat-label">Complete</div>
+        </div>
+        <div class="stat-box" style="grid-column:1/-1">
+          <div class="stat-num" style="color:var(--amber);font-size:1.1rem" id="statFlagged">0</div>
+          <div class="stat-label">⚑ Flagged as Difficult</div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem">
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;text-align:right" id="progressLabel">0 of 0 mastered</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-label" style="margin-bottom:0.5rem">Categories</div>
+      <div id="catList" style="display:flex;flex-direction:column;gap:0.25rem"></div>
+    </div>
+
+    <div style="margin-top:auto">
+      <div class="sidebar-label" style="margin-bottom:0.5rem">This Session</div>
+      <div class="session-box" style="margin-bottom:1rem">
+        <div class="session-item">
+          <div class="session-num" id="sessionCards">0</div>
+          <div class="session-lbl">Studied</div>
+        </div>
+        <div class="session-item">
+          <div class="session-num" id="sessionMastered">0</div>
+          <div class="session-lbl">Mastered</div>
+        </div>
+        <div class="session-item">
+          <div class="session-num" id="sessionTime">0m</div>
+          <div class="session-lbl">Time</div>
+        </div>
+      </div>
+      <button class="nav-btn" style="width:100%;justify-content:center;margin-bottom:0.5rem" onclick="resetMastered()">🔄 Reset Progress</button>
+      <div style="font-size:0.68rem;color:var(--text-muted);text-align:center;line-height:1.5">C1/C2 · Professional Business English<br>Tech → Executive Communication</div>
+    </div>
+  </aside>
+
+  <!-- ════ MAIN ════ -->
+  <main class="main-area" id="mainArea">
+
+    <!-- FLASH VIEW -->
+    <div id="flashView">
+      <div class="card-stage">
+        <div class="card-counter">
+          Card <strong id="cardIndex">1</strong> of <strong id="cardTotal">1</strong>
+          &nbsp;·&nbsp; Click card to flip
+        </div>
+
+        <div class="flip-container" id="flipCard" onclick="flipCard()">
+          <div class="flip-inner" id="flipInner">
+            <!-- Front -->
+            <div class="card-face card-front">
+              <div id="quizBadge" class="quiz-badge" style="display:none">🎯 Quiz Mode — flip to reveal the term</div>
+              <div class="card-tag cat-tag-style" id="fCategory"></div>
+              <div class="card-term" id="fTerm"></div>
+              <div class="card-mono" id="fMono"></div>
+              <div class="card-def-label">Technical Definition</div>
+              <div class="card-def" id="fDef"></div>
+              <div class="card-hint">
+                <span>💡 Tap to reveal business translation</span>
+                <span class="difficulty-badge">C1/C2</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="card-face card-back">
+              <div class="back-section">
+                <div class="back-section-label" style="color:var(--green)">💼 Business Translation</div>
+                <div class="back-translation" id="bTranslation"></div>
+              </div>
+              <div class="back-section">
+                <div class="back-section-label" style="color:var(--accent)">📣 In a Boardroom</div>
+                <div class="back-example" id="bExample"></div>
+              </div>
+              <div class="back-section">
+                <div class="back-section-label" style="color:var(--green)">📈 Business Impact</div>
+                <div class="back-impact" id="bImpact"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn" onclick="prevCard()">← Prev</button>
+          <button class="nav-btn" onclick="randomCard()">⚄ Random</button>
+          <button class="nav-btn speak-btn" onclick="speakTerm()">🔊 Speak</button>
+          <button class="nav-btn flag-btn" id="flagBtn" onclick="toggleFlagged()" title="Flag this card as difficult (f)">⚑ Difficult</button>
+          <button class="nav-btn mastered-btn" id="masterBtn" onclick="toggleMastered()">☆ Mark Mastered</button>
+          <button class="nav-btn primary" onclick="nextCard()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div id="gridView" style="display:none">
+      <div class="section-header" style="margin-bottom:1rem">
+        <div class="results-label" id="gridResultsLabel"></div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="showAll" onclick="setGridFilter('all')">All</button>
+          <button class="view-btn" id="showUnmastered" onclick="setGridFilter('unmastered')">Unmastered</button>
+          <button class="view-btn" id="showMastered" onclick="setGridFilter('mastered')">Mastered</button>
+        </div>
+      </div>
+      <div class="grid-container" id="cardGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="big">🔍</div>
+        <p>No terms match your current filters.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="master-toast" id="masterToast"></div>
+
+<!-- Keyboard Help Modal -->
+<div class="modal-overlay" id="helpModal" onclick="if(event.target===this)toggleHelp()">
+  <div class="modal-box">
+    <div class="modal-title">⌨️ Keyboard Shortcuts</div>
+    <button class="modal-close" onclick="toggleHelp()">✕ Close</button>
+    <div class="shortcut-grid">
+      <span class="key">Space</span><span class="key-desc">Flip card</span>
+      <span class="key">→ / l</span><span class="key-desc">Next card</span>
+      <span class="key">← / h</span><span class="key-desc">Previous card</span>
+      <span class="key">r</span><span class="key-desc">Random card</span>
+      <span class="key">m</span><span class="key-desc">Mark as Mastered</span>
+      <span class="key">f</span><span class="key-desc">Flag as Difficult</span>
+      <span class="key">s</span><span class="key-desc">Speak term aloud</span>
+      <span class="key">q</span><span class="key-desc">Toggle Quiz Mode</span>
+      <span class="key">?</span><span class="key-desc">Show / hide this help</span>
+    </div>
+    <div class="modal-tip">
+      📱 On mobile, <strong>swipe left</strong> for next card, <strong>swipe right</strong> for previous.<br>
+      🎯 <strong>Quiz Mode</strong> shows the business translation first — flip to reveal the tech term.
+    </div>
+  </div>
+</div>
+
+<!-- Confetti Canvas -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   DATA — 75 high-value tech→business terms
+══════════════════════════════════════════════════ */
+const CARDS = [
+  // ── AI / ML ─────────────────────────────────────
+  {
+    term: "Retrieval-Augmented Generation",
+    mono: "RAG",
+    category: "AI/ML",
+    def: "A hybrid architecture that fetches relevant documents from a knowledge base and injects them into a language model's prompt at inference time, improving factual accuracy without retraining.",
+    translation: "An AI system that looks up your company's own documents before answering, so it gives you accurate, up-to-date answers grounded in your actual business data—not generic internet knowledge.",
+    example: "\"Rather than retraining the entire model every quarter, RAG lets our AI reference live policy documents and product catalogues, which means the virtual assistant stays accurate with virtually no retraining cost.\"",
+    impact: "Dramatically reduces hallucination risk and keeps AI outputs aligned with proprietary business knowledge—delivering trustworthy, auditable answers that satisfy compliance and legal requirements."
+  },
+  {
+    term: "Vector Embeddings",
+    mono: "embed(x) → ℝⁿ",
+    category: "AI/ML",
+    def: "Numerical representations of text, images, or other data in high-dimensional space, where semantic similarity corresponds to geometric proximity.",
+    translation: "A way of teaching computers to understand meaning, not just keywords. When two concepts are related, the computer stores them close together—enabling true semantic search across your data.",
+    example: "\"Our new search uses vector embeddings, so when a customer types 'payment failed,' it surfaces articles about billing errors and declined cards—not just pages containing those exact words.\"",
+    impact: "Enables far more intelligent search and recommendation engines, reducing customer effort, increasing self-service resolution rates, and surfacing insights that keyword search would miss entirely."
+  },
+  {
+    term: "Hallucination",
+    mono: "p(wrong answer) > 0",
+    category: "AI/ML",
+    def: "When a generative AI model produces fluent, confident text that is factually incorrect, fabricated, or unsupported by its training data.",
+    translation: "When an AI invents information that sounds completely credible but is simply untrue—the corporate equivalent of a confident colleague citing statistics they made up.",
+    example: "\"We've added a fact-verification layer specifically to catch hallucinations before the AI's responses reach customers, protecting our brand from costly misinformation.\"",
+    impact: "Unchecked hallucinations expose organisations to reputational, legal, and financial risk. Acknowledging and mitigating this is essential before any customer-facing AI deployment."
+  },
+  {
+    term: "Fine-tuning",
+    mono: "θ* = argmin L(θ; D_task)",
+    category: "AI/ML",
+    def: "Continuing the training of a pre-trained model on a smaller, domain-specific dataset to adapt its behaviour to a particular task or style.",
+    translation: "Taking a general-purpose AI and training it intensively on your company's own data—so it becomes a specialist in your industry, tone, and processes rather than a generalist.",
+    example: "\"By fine-tuning the base model on five years of our legal contracts, the AI now drafts clauses that match our house style with 90% accuracy, reducing lawyer review time by a third.\"",
+    impact: "Delivers dramatically higher accuracy and brand consistency for specific business tasks, often providing a defensible competitive advantage that off-the-shelf models cannot replicate."
+  },
+  {
+    term: "Token",
+    mono: "~¾ word",
+    category: "AI/ML",
+    def: "The atomic unit of text that a language model processes, roughly equivalent to a word fragment; models have finite context windows measured in tokens.",
+    translation: "The unit of 'thinking space' an AI has in a single conversation. Like a whiteboard of fixed size—the more context you give it, the faster it fills up, and older information gets pushed off.",
+    example: "\"Each support conversation can now be summarised before being handed to a second AI agent, which keeps us well within the token limit and maintains full context across the interaction.\"",
+    impact: "Context-window management directly affects AI quality and cost. Understanding token budgets allows teams to architect smarter workflows and avoid silent quality degradation at scale."
+  },
+  {
+    term: "Prompt Engineering",
+    mono: "f(prompt) → desired output",
+    category: "AI/ML",
+    def: "The practice of crafting, iterating, and optimising input instructions to elicit specific, high-quality outputs from a large language model.",
+    translation: "The art of knowing exactly how to instruct AI to consistently produce the right output—the difference between a vague brief and a precise, professional specification.",
+    example: "\"Investing two weeks in prompt engineering reduced our AI-generated report error rate from 18% to under 3%, without any changes to the underlying model.\"",
+    impact: "Well-engineered prompts are high-leverage intellectual property: a documented library of effective prompts can deliver consistent quality and dramatically reduce costs across the entire AI workflow."
+  },
+  {
+    term: "Latency",
+    mono: "t_response - t_request (ms)",
+    category: "AI/ML",
+    def: "The time delay between submitting a request to an AI model and receiving the first generated token in response.",
+    translation: "How long users wait before the AI responds. In customer-facing applications, every second of delay erodes user trust and increases abandonment.",
+    example: "\"We've optimised the pipeline to sub-800ms latency, which our UX research shows keeps drop-off rates below 5%—comparable to a human agent's response speed.\"",
+    impact: "Latency is a direct proxy for user experience. Executives must understand that a powerful but slow AI is commercially unviable in real-time customer interactions."
+  },
+  {
+    term: "Model Drift",
+    mono: "P(Yt|Xt) ≠ P(Y0|X0)",
+    category: "AI/ML",
+    def: "The degradation of a deployed model's performance over time as real-world data distributions diverge from the training data used to build it.",
+    translation: "When an AI that used to work brilliantly starts giving worse answers—because the world has changed but the model hasn't kept up.",
+    example: "\"Our fraud detection model suffered significant drift after last year's consumer behaviour shifts; without monitoring, we would have missed it until losses spiked.\"",
+    impact: "Silent model drift can be financially catastrophic. Proactive monitoring dashboards with automatic retraining triggers protect ROI and prevent quality degradation from going unnoticed."
+  },
+  {
+    term: "Agentic AI",
+    mono: "plan → act → observe → repeat",
+    category: "AI/ML",
+    def: "AI systems that autonomously decompose complex goals into sub-tasks, execute multi-step action sequences, use external tools, and iterate based on intermediate results.",
+    translation: "AI that doesn't just answer questions—it independently plans, acts, checks its own work, and completes multi-step business tasks end-to-end without human hand-holding.",
+    example: "\"Our procurement agent now reviews supplier invoices, cross-references contracts, flags discrepancies, and drafts resolution emails—entirely autonomously, freeing our team for strategic work.\"",
+    impact: "Agentic AI represents a step-change from AI as a tool to AI as a workforce multiplier, potentially handling entire business processes and transforming the economics of operations."
+  },
+  {
+    term: "Embeddings Index",
+    mono: "ANN search: O(log n)",
+    category: "AI/ML",
+    def: "A vector database or index structure that stores embeddings and enables fast approximate nearest-neighbour retrieval across millions of records.",
+    translation: "A specially designed library that lets AI instantly find the most relevant information from millions of documents—the backbone of any intelligent enterprise search or recommendation system.",
+    example: "\"We've indexed three years of customer support transcripts in our embeddings store, enabling the AI to surface precedents for complex cases within milliseconds.\"",
+    impact: "A well-maintained embeddings index becomes a searchable institutional memory, turning historical data into a competitive intelligence asset that improves decision-making speed across the organisation."
+  },
+  // ── CLOUD ───────────────────────────────────────
+  {
+    term: "Multi-Cloud Strategy",
+    mono: "AWS + GCP + Azure",
+    category: "Cloud",
+    def: "Distributing workloads across two or more public cloud providers to avoid vendor lock-in, improve resilience, and leverage best-of-breed services.",
+    translation: "Using multiple cloud providers rather than betting everything on one—so no single vendor can hold the business hostage, and you always have a fallback if one provider goes down.",
+    example: "\"Our multi-cloud strategy ensures that if Azure experiences a regional outage, our core payment processing automatically fails over to GCP within ninety seconds.\"",
+    impact: "Protects revenue continuity, strengthens negotiating leverage with vendors, and gives the business the flexibility to adopt the best available technology regardless of which provider builds it."
+  },
+  {
+    term: "Serverless Architecture",
+    mono: "BaaS + FaaS",
+    category: "Cloud",
+    def: "A cloud execution model where the provider dynamically allocates compute on demand, billing only for actual function invocations rather than provisioned instances.",
+    translation: "Infrastructure that automatically appears when needed and disappears when not—the business pays only for what it actually uses, with no idle capacity sitting on the bill.",
+    example: "\"By migrating our batch processing to serverless functions, we eliminated £80,000 annually in idle server costs and removed the need for manual capacity planning.\"",
+    impact: "Converts fixed infrastructure capital expenditure into elastic operational expenditure, aligns technology costs directly with business demand, and eliminates the risk of over- or under-provisioning."
+  },
+  {
+    term: "Cloud-Native",
+    mono: "containers + microservices + CI/CD",
+    category: "Cloud",
+    def: "Applications designed from the ground up to exploit cloud capabilities—containerised, microservices-based, dynamically orchestrated, and deployed via automated pipelines.",
+    translation: "Software built to take full advantage of the cloud's elasticity, scalability, and automation from day one—rather than simply lifting an old system into a data centre in the sky.",
+    example: "\"Our cloud-native redesign allows marketing to spin up a new regional campaign environment in under an hour, compared to the six-week provisioning cycle we had before.\"",
+    impact: "Enables the business to scale capabilities instantly in response to demand, dramatically accelerates time-to-market for new features, and eliminates the costly 'over-provisioned just in case' mindset."
+  },
+  {
+    term: "Kubernetes",
+    mono: "K8s — container orchestration",
+    category: "Cloud",
+    def: "An open-source container orchestration platform that automates the deployment, scaling, self-healing, and load balancing of containerised application workloads.",
+    translation: "A system that automatically manages hundreds or thousands of software services—starting them, stopping them, fixing broken ones, and spreading traffic intelligently, without any manual intervention.",
+    example: "\"Kubernetes allows our platform to handle ten times our average traffic during Black Friday without our engineers spending the night manually adjusting servers.\"",
+    impact: "Eliminates manual operations overhead, dramatically improves system reliability, and allows engineering teams to ship features rather than manage infrastructure."
+  },
+  {
+    term: "FinOps",
+    mono: "Cost Attribution + Optimisation",
+    category: "Cloud",
+    def: "A financial management discipline for cloud spending that brings together engineering, finance, and operations to create shared accountability for cloud costs.",
+    translation: "The practice of treating cloud spending like any other business expenditure—with clear ownership, real-time visibility, and proactive optimisation rather than bill-shock at month end.",
+    example: "\"Since implementing FinOps practices, every business unit receives a weekly cloud cost report attributed to their products, which has driven a 28% reduction in total cloud spend.\"",
+    impact: "Transforms cloud from an uncontrolled, opaque cost centre into a managed, predictable investment, typically delivering 20–35% spend reduction while improving engineering accountability."
+  },
+  {
+    term: "Elasticity",
+    mono: "scale-out ↔ scale-in",
+    category: "Cloud",
+    def: "The ability of a cloud system to automatically provision and de-provision resources in real time in response to changing demand.",
+    translation: "The cloud's ability to instantly grow or shrink your technical capacity based on actual demand—so you're never paying for unused resources and never running out when business spikes.",
+    example: "\"Our platform's elasticity meant the product launch drove a 400% traffic spike without any degradation in performance—and costs scaled proportionally back down overnight.\"",
+    impact: "Directly protects revenue by ensuring infrastructure never becomes a ceiling on business growth, while simultaneously preventing cost overruns during quiet periods."
+  },
+  {
+    term: "SLA / Uptime",
+    mono: "99.9% = 8.7 hrs downtime/yr",
+    category: "Cloud",
+    def: "A Service Level Agreement is a contractual commitment by a provider to maintain specified availability, performance, and support response metrics.",
+    translation: "The legally binding promise about how available and performant a system will be—and the financial penalties if it falls short. A 99.9% uptime sounds excellent until you calculate eight hours of potential downtime per year.",
+    example: "\"Our external SLA with clients commits to 99.95% uptime, which drove our internal architecture decision to deploy across three availability zones with automated failover.\"",
+    impact: "SLAs translate directly into revenue risk—downtime has a calculable cost per minute. Executives must understand what contractual obligations are in place and what architecture is required to meet them."
+  },
+  // ── DATA ────────────────────────────────────────
+  {
+    term: "Data Lakehouse",
+    mono: "Data Lake + Warehouse features",
+    category: "Data",
+    def: "A unified data architecture that combines the low-cost storage and flexibility of a data lake with the transactional consistency, schema enforcement, and BI query performance of a data warehouse.",
+    translation: "A single, modern data platform that replaces the old choice between 'cheap but messy' storage and 'structured but expensive' warehouses—giving the business the best of both without the duplication cost.",
+    example: "\"Our lakehouse migration reduced data engineering effort by 40% because analysts now query raw and curated data from one platform without waiting for ETL pipelines.\"",
+    impact: "Consolidates what are often two expensive, duplicated data estates into one, reducing cost, simplifying governance, and enabling faster insights for every business function."
+  },
+  {
+    term: "Data Mesh",
+    mono: "federated ownership model",
+    category: "Data",
+    def: "A decentralised sociotechnical approach to data architecture where domain teams own and publish their data as products, governed by a central platform but managed locally.",
+    translation: "Moving from a central data team that owns everything—and becomes a bottleneck for everyone—to each business domain managing its own data responsibly, with shared standards.",
+    example: "\"The data mesh model empowered the Marketing team to publish their own campaign analytics as a certified data product, reducing their reliance on central data engineering from weeks to hours.\"",
+    impact: "Scales data operations beyond what any central team can sustain, dramatically increases data quality accountability, and enables business domains to move at their own pace without creating governance chaos."
+  },
+  {
+    term: "ETL Pipeline",
+    mono: "Extract → Transform → Load",
+    category: "Data",
+    def: "An automated process that extracts data from source systems, applies cleansing and transformational logic, and loads the result into a destination system for analysis.",
+    translation: "The automated plumbing that takes raw, messy data from across the business, cleans and standardises it, and deposits it in the right place for analysts and reports to use.",
+    example: "\"Our nightly ETL pipeline consolidates data from twelve source systems into a single reporting layer, so the executive dashboard always reflects a consistent, reconciled picture.\"",
+    impact: "Reliable ETL pipelines are the invisible foundation of every business report and dashboard. Fragile or undocumented pipelines are one of the most common causes of executives making decisions on wrong data."
+  },
+  {
+    term: "Data Governance",
+    mono: "policies + ownership + lineage",
+    category: "Data",
+    def: "The framework of policies, processes, standards, and accountabilities that define how data is collected, stored, maintained, used, and protected across an organisation.",
+    translation: "The set of rules and responsibilities that determine who owns which data, how it may be used, and how its accuracy is maintained—essential for regulatory compliance and trustworthy reporting.",
+    example: "\"Our data governance programme assigns a named data steward to every critical business entity, which has reduced GDPR response times from three weeks to under forty-eight hours.\"",
+    impact: "Strong governance prevents costly regulatory penalties, ensures executive decisions are based on trusted data, and is increasingly a prerequisite for AI deployments where traceability is required."
+  },
+  {
+    term: "Real-Time Analytics",
+    mono: "streaming: latency < 1s",
+    category: "Data",
+    def: "Processing and querying data streams as they are generated, producing insights with sub-second latency rather than through scheduled batch jobs.",
+    translation: "Analytics that show you what's happening right now—not what happened last night. The ability to detect a fraud pattern, supply chain disruption, or customer churn signal the moment it emerges.",
+    example: "\"With real-time analytics, our operations team identified a fulfilment bottleneck within minutes of it forming, averting what our models predicted would have been a £200k customer compensation liability.\"",
+    impact: "Compresses the gap between an event occurring and the business responding, transforming data from a reporting tool into an operational decision engine."
+  },
+  {
+    term: "Eventual Consistency",
+    mono: "CAP: AP over CP",
+    category: "Data",
+    def: "A consistency model in distributed systems where data replicas are guaranteed to converge to the same value eventually, but may temporarily return stale reads.",
+    translation: "A design trade-off where the system prioritises speed and availability over perfect real-time accuracy—like posting a transaction that appears in your account within seconds, but the balance may lag by a moment.",
+    example: "\"Our shopping cart uses eventual consistency so it remains operational even during a data centre outage; inventory counts may be slightly stale, but customers can always complete checkout.\"",
+    impact: "Understanding this trade-off is critical for executives: it's a deliberate design decision that prioritises user experience and availability over absolute data precision at every millisecond."
+  },
+  {
+    term: "Data Lineage",
+    mono: "source → transform → destination",
+    category: "Data",
+    def: "The full audit trail of a data element's origin, all transformations applied to it, and every system that has accessed or stored it throughout its lifecycle.",
+    translation: "A complete, traceable history of where every number in a business report came from, what calculations were applied, and who touched it along the way.",
+    example: "\"Our data lineage tooling allows an auditor to trace any KPI in the board pack back to the original source transaction in under five minutes, which was critical during last year's regulatory review.\"",
+    impact: "Data lineage is non-negotiable for audit, regulatory compliance, and AI model governance. Without it, executives cannot confidently defend the numbers they present to boards or regulators."
+  },
+  {
+    term: "Sharding",
+    mono: "horizontal partitioning",
+    category: "Data",
+    def: "A horizontal database scaling technique that partitions data across multiple independent database instances (shards), each holding a subset of the total dataset.",
+    translation: "Splitting a database that's grown too large for one server into multiple smaller, faster databases—like dividing a phone book into A–M and N–Z volumes to serve more people simultaneously.",
+    example: "\"Database sharding allowed us to scale our user database to 50 million records while maintaining sub-100ms query times, supporting our European expansion without an architecture rebuild.\"",
+    impact: "Without sharding, database bottlenecks impose a hard ceiling on business growth. This is the architecture decision that separates platforms built for millions from those built for thousands."
+  },
+  {
+    term: "Data Observability",
+    mono: "freshness + volume + schema + dist.",
+    category: "Data",
+    def: "The ability to continuously monitor and detect issues across data pipelines—covering freshness, volume anomalies, schema changes, and distributional drift—before downstream consumers are affected.",
+    translation: "An early-warning system for data problems: automated monitoring that alerts the team when a report is receiving stale, missing, or incorrect data—before a decision-maker discovers the error.",
+    example: "\"Data observability caught a broken source feed within four minutes of failure, whereas previously the issue would have silently corrupted Monday's board pack.\"",
+    impact: "Transforms data quality from a reactive, embarrassing problem into a proactive, managed discipline—protecting the credibility of every business report and analytics product."
+  },
+  // ── CYBERSECURITY ────────────────────────────────
+  {
+    term: "Zero-Trust Architecture",
+    mono: "never trust, always verify",
+    category: "Cybersecurity",
+    def: "A security model that eliminates implicit trust for any user, device, or network segment, requiring continuous verification of identity, device health, and least-privilege access for every resource request.",
+    translation: "A security philosophy where nobody is automatically trusted—not even employees inside the office. Every access request is verified every time, as if the person were a stranger.",
+    example: "\"Our zero-trust rollout means a compromised employee laptop can no longer be used to access our financial systems, because every request requires a valid device certificate and MFA token.\"",
+    impact: "The most effective way to contain the damage from a successful breach. If attackers penetrate one system, zero-trust prevents them from freely roaming the entire network—a critical insurance policy."
+  },
+  {
+    term: "Attack Surface",
+    mono: "Σ(entry points + vulnerabilities)",
+    category: "Cybersecurity",
+    def: "The total sum of all possible entry points and vulnerabilities that an attacker could exploit to gain unauthorised access to a system or organisation.",
+    translation: "Every digital door, window, and crack in the building that a bad actor could attempt to enter through. The more systems, APIs, and connected devices you add, the larger and harder to defend this surface becomes.",
+    example: "\"Our acquisition added 1,200 new endpoints to our attack surface overnight; the integration plan includes a 90-day security assessment before connecting the two environments.\"",
+    impact: "Understanding attack surface framing helps executives appreciate why every new system integration or acquisition carries cybersecurity cost and risk that must be budgeted and managed."
+  },
+  {
+    term: "Ransomware",
+    mono: "encrypt → extort → (maybe) decrypt",
+    category: "Cybersecurity",
+    def: "Malicious software that encrypts a victim's data and demands payment in cryptocurrency for the decryption key, often combined with data exfiltration threats.",
+    translation: "A digital kidnapping of your company's data: attackers lock everything with unbreakable encryption and demand a ransom—often while threatening to publish sensitive information publicly.",
+    example: "\"Our immutable, air-gapped backup strategy means that even a successful ransomware attack could not hold us hostage: we can restore all critical systems within four hours without paying.\"",
+    impact: "The average ransomware incident now costs businesses over $4 million in downtime, recovery, and reputational damage. Board-level visibility and a rehearsed response plan are non-negotiable."
+  },
+  {
+    term: "Penetration Testing",
+    mono: "ethical hacking",
+    category: "Cybersecurity",
+    def: "Authorised, simulated cyberattacks conducted by security professionals to identify exploitable vulnerabilities in systems, applications, and network infrastructure before malicious actors do.",
+    translation: "Hiring trusted experts to try to break into your own systems—finding the weaknesses before criminals do. Like commissioning a professional locksmith to test the security of every door in the building.",
+    example: "\"Our annual penetration test identified a critical authentication bypass in the supplier portal that could have exposed 40,000 partner records; it was patched in 72 hours before any attacker found it.\"",
+    impact: "Penetration testing is the most cost-effective form of security assurance. Finding a vulnerability internally is exponentially cheaper than remediating a breach after exploitation."
+  },
+  {
+    term: "Supply Chain Attack",
+    mono: "target dependency, not end-target",
+    category: "Cybersecurity",
+    def: "A cyberattack that compromises a trusted third-party software vendor, library, or supplier to distribute malicious code to the attacker's true target organisations.",
+    translation: "Attackers who can't break through your front door instead compromise a trusted software supplier, so their malicious code arrives inside your walls via a delivery you already trust.",
+    example: "\"Our software composition analysis tool flagged a compromised open-source library used by three of our internal applications before we deployed the affected version to production.\"",
+    impact: "Supply chain attacks are among the most dangerous threats because they exploit trust. Any organisation that uses third-party software—which is every organisation—needs a vendor security programme."
+  },
+  {
+    term: "SIEM",
+    mono: "Security Information & Event Mgmt.",
+    category: "Cybersecurity",
+    def: "A platform that aggregates, correlates, and analyses security logs and events from across an organisation's infrastructure in real time to detect threats and support incident response.",
+    translation: "The security team's command-and-control dashboard: a system that monitors every corner of the digital estate simultaneously and raises an alert when patterns suggest something malicious is happening.",
+    example: "\"Our SIEM correlated login anomalies across 40 systems within seconds, enabling the security team to contain a credential-stuffing attack before any accounts were compromised.\"",
+    impact: "A SIEM transforms security from reactive investigation to proactive detection—compressing breach dwell time from the industry average of 200+ days to hours, dramatically limiting blast radius."
+  },
+  {
+    term: "Encryption at Rest and in Transit",
+    mono: "AES-256 + TLS 1.3",
+    category: "Cybersecurity",
+    def: "Encrypting stored data (at rest) and data moving between systems (in transit) using cryptographic protocols so it is unreadable without the appropriate decryption keys.",
+    translation: "Ensuring that data is locked whether it's sitting in a database or travelling across a network—so even if an attacker intercepts or steals it, they see nothing but unintelligible noise.",
+    example: "\"All customer PII is encrypted at rest and in transit, which means that even a physical server theft or a network intercept cannot expose readable customer data—a core requirement for our ISO 27001 certification.\"",
+    impact: "Encryption is the industry-standard minimum for protecting sensitive data. Its absence is typically a regulatory violation and a serious liability in any customer contract or audit."
+  },
+  {
+    term: "Least Privilege",
+    mono: "minimum access required",
+    category: "Cybersecurity",
+    def: "A security principle that grants users, processes, and systems only the minimum permissions required to perform their designated function, and nothing more.",
+    translation: "Ensuring that employees, software, and systems can only access exactly what they need to do their job—and nothing beyond. If a contract is compromised, it can only damage what it had permission to touch.",
+    example: "\"Applying least privilege across our cloud environment reduced our potential blast radius by 70%: a compromised service account can no longer access unrelated production databases.\"",
+    impact: "Least privilege is one of the most impactful and lowest-cost security controls available. It limits the damage from any single compromise—whether human error, insider threat, or external attacker."
+  },
+  // ── SOFTWARE DEVELOPMENT ─────────────────────────
+  {
+    term: "Technical Debt",
+    mono: "Σ(shortcuts taken) × interest rate",
+    category: "Software Dev",
+    def: "The accumulated cost of choosing expedient or suboptimal implementation approaches that work now but require increasing maintenance effort, rework, or risk over time.",
+    translation: "The engineering equivalent of a payday loan: fast shortcuts that work today but compound into expensive, slow, risky software over time—until the interest payments consume more capacity than new features.",
+    example: "\"We estimate 35% of our current sprint capacity is consumed servicing technical debt from the 2019 platform, which is why we're requesting a six-month investment to refactor the core checkout module.\"",
+    impact: "Unmanaged technical debt is one of the primary reasons engineering teams progressively slow down and increase defect rates. Quantifying it in business terms is essential to justifying remediation investment."
+  },
+  {
+    term: "Idempotency",
+    mono: "f(f(x)) = f(x)",
+    category: "Software Dev",
+    def: "The property of an operation that produces the same result regardless of how many times it is executed—meaning duplicate or retried requests do not cause unintended side effects.",
+    translation: "Designing operations so that pressing a button twice doesn't charge a customer twice. In financial systems, idempotency is what prevents retried network calls from creating duplicate transactions.",
+    example: "\"Our payment API is idempotent, so a customer with a failed network connection can safely retry checkout without any risk of being double-charged—which was a significant driver of payment fraud complaints previously.\"",
+    impact: "Idempotency is essential in any financial, ordering, or high-stakes workflow. Its absence can cause real monetary loss to customers and generate significant liability for the business."
+  },
+  {
+    term: "API-First Design",
+    mono: "contract before implementation",
+    category: "Software Dev",
+    def: "A development philosophy where API contracts are defined, reviewed, and agreed upon before implementation begins, treating the API as the primary product deliverable.",
+    translation: "Designing how systems will talk to each other—and agreeing the rules—before anyone writes a single line of code. This ensures every team builds components that integrate seamlessly from day one.",
+    example: "\"Our API-first approach meant the mobile app team, the partner integration team, and the internal dashboard team could all develop in parallel, cutting delivery time by 40%.\"",
+    impact: "API-first design prevents costly integration rework, enables parallel development across teams, and creates the reusable building blocks that allow future products to be assembled far more quickly."
+  },
+  {
+    term: "Microservices",
+    mono: "bounded context per service",
+    category: "Software Dev",
+    def: "An architectural style where an application is decomposed into small, independently deployable services that communicate via APIs, each responsible for a specific business capability.",
+    translation: "Breaking a large, monolithic application into independent specialist services—like moving from a department store where everything depends on everything, to a high street where each shop manages itself.",
+    example: "\"Because our checkout is a separate microservice, we can deploy payment provider changes without any risk of affecting the product catalogue or user authentication systems.\"",
+    impact: "Microservices allow different parts of the business to move at different speeds, deploy independently, scale individually, and recover from failures without bringing down the entire platform."
+  },
+  {
+    term: "Continuous Deployment (CD)",
+    mono: "commit → test → ship → repeat",
+    category: "Software Dev",
+    def: "A software delivery practice where every code change that passes automated quality gates is automatically released to production without manual intervention.",
+    translation: "A capability where engineers can ship improvements to customers multiple times per day, automatically, with no manual release process—reducing time-to-market from weeks to hours.",
+    example: "\"Our continuous deployment pipeline means a critical bug fix goes from code to production in under eight minutes, rather than the two-week release cycle we operated six months ago.\"",
+    impact: "CD compresses the feedback loop between building features and learning from customers, enabling faster iteration, lower risk releases, and a significant competitive velocity advantage."
+  },
+  {
+    term: "Feature Flag",
+    mono: "if(flag.enabled) { … }",
+    category: "Software Dev",
+    def: "A runtime configuration mechanism that enables or disables specific features for defined user segments without deploying new code.",
+    translation: "A remote control for features: the ability to turn a new capability on or off for specific users or regions without releasing a new version of the software—enabling safe, controlled rollouts.",
+    example: "\"We launched the new pricing engine to 5% of users via a feature flag, monitored conversion for 48 hours, confirmed a 12% uplift, and then enabled it globally—all without a code deployment.\"",
+    impact: "Feature flags decouple deployment from release, enabling dark launches, A/B experiments, and instant rollback at any moment—eliminating the binary risk of a big-bang product launch."
+  },
+  {
+    term: "Code Review",
+    mono: "peer-reviewed diff",
+    category: "Software Dev",
+    def: "A systematic process where one or more engineers examine proposed code changes from a peer before those changes are merged into the main codebase.",
+    translation: "A professional peer review of every change before it goes live—ensuring quality, catching errors, sharing knowledge, and maintaining architectural standards across the engineering team.",
+    example: "\"Mandatory code review has reduced our production defect rate by 60% and eliminated a category of security vulnerabilities that had previously slipped through to customers.\"",
+    impact: "Code review is one of the highest-ROI engineering practices: the cost of reviewing code is a fraction of the cost of remediating production defects, security incidents, or architectural mistakes."
+  },
+  {
+    term: "Refactoring",
+    mono: "improve structure, preserve behaviour",
+    category: "Software Dev",
+    def: "The disciplined process of restructuring existing code—improving its design, readability, and maintainability—without changing its external behaviour or features.",
+    translation: "Rebuilding the internal plumbing and foundations of a system that works but has become slow, fragile, and expensive to maintain—without customers noticing any difference during the process.",
+    example: "\"The six-month refactoring programme reduced our deployment failure rate from 15% to 2% and is projected to save 1,200 engineering hours per quarter in debugging costs.\"",
+    impact: "Refactoring is preventive maintenance for software: investing now to avoid the exponentially higher cost of emergency fixes, outages, and slow development velocity in the future."
+  },
+  {
+    term: "Observability",
+    mono: "logs + metrics + traces",
+    category: "Software Dev",
+    def: "The ability to understand the internal state of a distributed system from its external outputs—specifically logs, metrics, and distributed traces—enabling rapid diagnosis of production issues.",
+    translation: "The ability to see exactly what's happening inside complex software at any moment. Without it, debugging a production problem is like diagnosing a car fault with the bonnet welded shut.",
+    example: "\"Our observability stack reduced mean time to resolution from four hours to eighteen minutes by allowing engineers to trace a performance issue through fourteen interconnected services in real time.\"",
+    impact: "Observability directly reduces customer-impacting downtime. Every minute saved in incident resolution translates to revenue protected and customer trust maintained."
+  },
+  // ── PRODUCT MANAGEMENT ──────────────────────────
+  {
+    term: "North Star Metric",
+    mono: "single strategic KPI",
+    category: "Product Mgmt",
+    def: "A single, top-level metric that captures the core value a product delivers to users and serves as the primary strategic indicator of long-term business health.",
+    translation: "The one number that tells the whole story—the metric that, if it's growing, you can be confident the business is creating real value, not just chasing vanity statistics.",
+    example: "\"Our North Star Metric is weekly active users who complete at least one meaningful transaction; everything else—downloads, signups, revenue—is a consequence of optimising for that.\"",
+    impact: "A well-chosen North Star Metric aligns product, engineering, marketing, and commercial teams around a shared definition of success, preventing the fragmentation of effort across conflicting KPIs."
+  },
+  {
+    term: "Product-Market Fit",
+    mono: "retention + word-of-mouth + NPS",
+    category: "Product Mgmt",
+    def: "The degree to which a product satisfies a specific market's demand, evidenced by strong retention, organic growth, and users expressing that the product is indispensable.",
+    translation: "The moment when a product has found its audience and is solving a real problem so compellingly that customers want to tell other people about it—the inflection point before which scaling investment is premature.",
+    example: "\"Our cohort analysis shows 70% of users who completed onboarding are still active after six months; that retention profile is a strong signal we've achieved product-market fit in the SME segment.\"",
+    impact: "Investing heavily in growth and marketing before product-market fit is one of the most common causes of startup and product failure. Confirming fit first is the difference between building and scaling."
+  },
+  {
+    term: "Tech Debt Backlog",
+    mono: "prioritised remediation queue",
+    category: "Product Mgmt",
+    def: "A prioritised list of known technical quality issues, deferred improvements, and architectural shortcomings that are tracked alongside feature work in the product development process.",
+    translation: "A transparent ledger of all the shortcuts and compromises the engineering team has made—quantified, ranked by business impact, and managed as seriously as new feature development.",
+    example: "\"Publishing our technical debt backlog to the executive team made the case for a 20% capacity allocation to remediation work, which we expect to return 3× in velocity gains within twelve months.\"",
+    impact: "Making technical debt visible to leadership transforms it from an invisible drag on productivity into a managed asset with a business case for investment."
+  },
+  {
+    term: "Sprint / Iteration",
+    mono: "time-boxed delivery cycle (1–4 wks)",
+    category: "Product Mgmt",
+    def: "A fixed-length development cycle in agile methodology during which a cross-functional team commits to delivering a defined set of working software increments.",
+    translation: "A focused, time-boxed work period—typically two weeks—in which the team commits to specific deliverables, ships them, and then reviews progress with stakeholders before the next cycle.",
+    example: "\"At the end of every two-week sprint, we demonstrate working software to our business stakeholders, enabling course corrections before investment in any direction exceeds two weeks.\"",
+    impact: "Sprints create a regular cadence of accountability, stakeholder visibility, and course-correction that prevents the months of invisible drift that characterises waterfall project failures."
+  },
+  {
+    term: "OKR",
+    mono: "Objective + Key Results",
+    category: "Product Mgmt",
+    def: "A goal-setting framework where a qualitative Objective articulates strategic direction, supported by three to five quantifiable Key Results that define what success looks like.",
+    translation: "A structured way of expressing ambition and measuring it: 'We want to become the most trusted platform in our market' becomes concrete and measurable through specific, time-bound metrics.",
+    example: "\"Our Q3 OKR—reduce customer churn below 2%—cascaded into engineering, customer success, and product OKRs, ensuring every team understood their role in achieving the company objective.\"",
+    impact: "OKRs create strategic alignment from board level to individual contributor, replacing vague ambitions with measurable commitments and enabling leaders to detect misalignment early."
+  },
+  {
+    term: "Dogfooding",
+    mono: "eat your own dog food",
+    category: "Product Mgmt",
+    def: "The practice of an organisation using its own product internally before or alongside its external release, treating internal employees as a validation cohort.",
+    translation: "The discipline of being your own first customer—using your product in real work before releasing it to the market, so that problems are caught by people who care deeply about fixing them.",
+    example: "\"Six months of internal dogfooding caught fourteen critical UX issues that our A/B framework would not have surfaced until post-launch, when fixing them would have cost five times more.\"",
+    impact: "Dogfooding closes the empathy gap between builders and users, dramatically increases pre-launch quality, and signals genuine confidence in the product—a credible selling point with sophisticated buyers."
+  },
+  {
+    term: "A/B Testing",
+    mono: "randomised controlled experiment",
+    category: "Product Mgmt",
+    def: "A controlled experiment in which two variants of a product element are served to randomly divided user groups, with statistical analysis used to determine which variant performs better.",
+    translation: "Running scientific experiments on the product with real users: testing two versions simultaneously to let data—not opinions or seniority—determine which approach wins.",
+    example: "\"A/B testing three homepage headline variants over 72 hours identified a 22% uplift in trial signups, a decision that would have taken six months and three committees under our previous process.\"",
+    impact: "A/B testing replaces HiPPO-driven decisions (Highest-Paid Person's Opinion) with rigorous evidence, accelerating product optimisation and removing expensive guesswork from strategic decisions."
+  },
+  {
+    term: "Minimum Viable Product",
+    mono: "MVP — smallest learnable slice",
+    category: "Product Mgmt",
+    def: "The smallest version of a product that can be released to generate validated learning about customer needs with the minimum expenditure of time and resources.",
+    translation: "The fastest, cheapest way to test whether an idea will actually work in the market—shipping something deliberately simple to learn quickly, rather than building the full vision and discovering the market doesn't want it.",
+    example: "\"Our MVP was a manual concierge service that simulated the AI product's experience; it validated willingness-to-pay before we committed £2 million to the automated build.\"",
+    impact: "MVPs preserve capital by testing assumptions before scale, dramatically reducing the risk of building a sophisticated product that the market doesn't value."
+  },
+  // ── INFRASTRUCTURE ───────────────────────────────
+  {
+    term: "Infrastructure as Code",
+    mono: "IaC — Terraform / Pulumi",
+    category: "Infrastructure",
+    def: "The practice of managing and provisioning infrastructure through machine-readable configuration files rather than through manual processes or interactive interfaces.",
+    translation: "Treating your entire infrastructure—servers, databases, networks—as software code that can be version-controlled, reviewed, tested, and deployed automatically, just like any other business-critical system.",
+    example: "\"With infrastructure as code, spinning up a complete replica of our production environment for a load test takes twelve minutes and zero human intervention, down from three days and a specialist team.\"",
+    impact: "IaC eliminates infrastructure drift, enables disaster recovery at speed, ensures every environment is identical, and brings the discipline of software engineering to what was previously a manual, error-prone craft."
+  },
+  {
+    term: "Service Mesh",
+    mono: "sidecar proxy network layer",
+    category: "Infrastructure",
+    def: "A dedicated infrastructure layer that handles service-to-service communication within a microservices architecture, providing traffic management, observability, and security without application code changes.",
+    translation: "Invisible middleware that manages all the communication between your software services—handling security, routing, retries, and monitoring automatically so developers can focus entirely on business logic.",
+    example: "\"The service mesh allowed us to enforce mutual TLS encryption across all internal service communication in three days, without touching any application code across 47 services.\"",
+    impact: "A service mesh solves the 'last mile' of enterprise security and reliability at scale, standardising how services communicate without requiring every development team to implement these concerns individually."
+  },
+  {
+    term: "CI/CD Pipeline",
+    mono: "build → test → stage → deploy",
+    category: "Infrastructure",
+    def: "An automated software delivery pipeline that continuously integrates code changes, runs tests, and deploys validated builds to target environments with minimal human intervention.",
+    translation: "An automated assembly line for software: from the moment a developer saves a change, a series of quality checks and deployment steps runs automatically, delivering validated software to production without any manual handoffs.",
+    example: "\"Our CI/CD pipeline catches 94% of defects before they reach production, enabling us to deploy twelve times per day with greater confidence than our previous monthly release cycle.\"",
+    impact: "A mature CI/CD pipeline is the single biggest enabler of development velocity. It allows teams to move faster with more confidence, not despite each other but alongside automated quality assurance."
+  },
+  {
+    term: "Load Balancing",
+    mono: "distribute traffic across N instances",
+    category: "Infrastructure",
+    def: "The process of distributing incoming network traffic across multiple server instances to maximise throughput, minimise response time, and avoid overloading any single resource.",
+    translation: "Automatically spreading customer demand across multiple servers so no single server becomes overwhelmed—like adding more checkout lanes in a supermarket when the queues get long.",
+    example: "\"Our load balancer detected an unhealthy instance during the product launch and rerouted all traffic within 200 milliseconds—customers experienced no degradation despite a backend failure.\"",
+    impact: "Load balancing is foundational to system reliability and performance at scale. Its absence means traffic spikes translate directly into outages and lost revenue."
+  },
+  {
+    term: "Disaster Recovery (DR)",
+    mono: "RTO + RPO targets",
+    category: "Infrastructure",
+    def: "A documented set of policies, tools, and procedures to restore IT infrastructure and data following a catastrophic failure, with target Recovery Time Objectives and Recovery Point Objectives.",
+    translation: "The plan for how quickly the business can get back on its feet after the worst-case scenario—a data centre fire, a ransomware attack, or a catastrophic system failure. Every stakeholder should know what the plan is.",
+    example: "\"Our DR plan guarantees restoration of all critical business systems within four hours, which satisfies our insurance requirements and allows us to commit to that promise in enterprise customer contracts.\"",
+    impact: "A tested, rehearsed DR plan is the difference between a recoverable incident and an existential business event. The cost of preparation is always less than the cost of an unplanned catastrophe."
+  },
+  {
+    term: "Caching",
+    mono: "read cache: O(1) vs O(n)",
+    category: "Infrastructure",
+    def: "Storing frequently accessed data in a high-speed storage layer so subsequent requests are served from memory rather than re-computing or re-fetching from a slower source.",
+    translation: "Keeping a copy of popular information in a fast 'memory bank' so the system doesn't have to do expensive, slow lookups every single time—like a waiter memorising the day's specials rather than reading the kitchen board for every table.",
+    example: "\"Implementing Redis caching for our product catalogue reduced database load by 85% and cut page load times from 2.4 seconds to 180ms during our peak trading window.\"",
+    impact: "Caching is often the highest-ROI performance optimisation available—dramatically improving user experience and reducing infrastructure costs with relatively modest engineering investment."
+  },
+  {
+    term: "Incident Management",
+    mono: "detect → respond → resolve → review",
+    category: "Infrastructure",
+    def: "A structured process for identifying, escalating, responding to, and learning from production incidents that cause degradation or outage of customer-facing systems.",
+    translation: "A clear, rehearsed playbook for when things go wrong: who gets called, what decisions they can make, how customers are communicated with, and—crucially—what lessons are extracted so it never happens the same way again.",
+    example: "\"Our incident management process ensures that a P1 outage has a dedicated incident commander within five minutes, a customer communication posted within fifteen, and a blameless post-mortem within 72 hours.\"",
+    impact: "Organisations with mature incident management recover faster, communicate better, and systematically reduce repeat incidents—building trust with customers and boards through transparent, competent crisis response."
+  },
+  {
+    term: "Blue-Green Deployment",
+    mono: "two identical envs, instant swap",
+    category: "Infrastructure",
+    def: "A release strategy that maintains two identical production environments (blue and green), deploying the new version to the idle environment and switching traffic instantly, enabling zero-downtime releases and instant rollback.",
+    translation: "A deployment technique where you build the new version of software in parallel to the live one, then flip all traffic over in a single instant—with the ability to flip back just as quickly if anything goes wrong.",
+    example: "\"Blue-green deployment allowed us to release the new payment engine at 2am with zero customer impact and a five-second rollback capability that we luckily didn't need to use.\"",
+    impact: "Eliminates deployment-window risk and planned downtime, enabling releases at any time with confidence. The instant rollback capability is a significant risk management tool for high-stakes releases."
+  },
+  // ── ADDITIONAL HIGH-VALUE TERMS ──────────────────
+  {
+    term: "Responsible AI",
+    mono: "fairness + transparency + accountability",
+    category: "AI/ML",
+    def: "A framework of principles and practices ensuring AI systems are developed and deployed in ways that are fair, transparent, explainable, accountable, safe, and aligned with societal values.",
+    translation: "The discipline of ensuring that AI systems behave ethically, can be audited, treat all users fairly, and have clear human accountability when they go wrong—not just that they work.",
+    example: "\"Our Responsible AI framework requires an ethics impact assessment before any AI system touches customer decisions, which is now a contractual requirement in three of our enterprise partnerships.\"",
+    impact: "Responsible AI is rapidly becoming a regulatory requirement and enterprise procurement criterion. Early investment protects against future liability and positions the organisation as a trusted AI partner."
+  },
+  {
+    term: "Edge Computing",
+    mono: "compute near data source",
+    category: "Cloud",
+    def: "A distributed computing paradigm that processes data at or near the source of generation—on devices or local servers—rather than sending it to a centralised cloud data centre.",
+    translation: "Moving the computer to where the data is, rather than sending data thousands of miles away to a data centre. This enables real-time decisions in environments where speed or connectivity is critical.",
+    example: "\"Edge computing in our retail stores processes CCTV analytics locally, enabling instant shelf-stock alerts without sending customer video footage over the internet.\"",
+    impact: "Edge computing enables use cases where cloud round-trip latency is unacceptable—autonomous vehicles, real-time quality control, or remote operations—while also reducing data transfer costs and privacy risk."
+  },
+  {
+    term: "Data Sovereignty",
+    mono: "jurisdiction over data storage & processing",
+    category: "Data",
+    def: "The principle that digital data is subject to the laws and governance structures of the country or region in which it is collected or stored, regardless of where the processing organisation is based.",
+    translation: "The legal requirement that data about people in a particular country must be stored and processed according to that country's laws—which has profound implications for where infrastructure is located.",
+    example: "\"Our APAC expansion required us to deploy a separate data region in Singapore to satisfy data sovereignty requirements in Indonesia and Malaysia, where data must not leave the country.\"",
+    impact: "Data sovereignty requirements can dictate architecture, constrain cloud provider choices, and impose significant compliance costs. Ignoring them exposes the organisation to regulatory penalties and market access risk."
+  },
+  {
+    term: "OAuth 2.0 / SSO",
+    mono: "delegated auth protocol",
+    category: "Cybersecurity",
+    def: "OAuth 2.0 is an authorisation framework enabling secure, delegated access to resources. Single Sign-On (SSO) uses it to allow users to authenticate once and access multiple applications without re-entering credentials.",
+    translation: "The technology behind 'Sign in with Google'—allowing users to prove their identity once through a trusted provider, then access multiple applications without separate passwords for each.",
+    example: "\"Implementing SSO with our enterprise identity provider has reduced helpdesk password-reset tickets by 40% and made phishing attacks on employee credentials significantly less impactful.\"",
+    impact: "SSO simultaneously improves security (fewer credentials to steal), productivity (no password fatigue), and compliance (centralised access revocation when an employee leaves)."
+  },
+  {
+    term: "GraphQL",
+    mono: "query language for APIs",
+    category: "Software Dev",
+    def: "An API query language and runtime that allows clients to request exactly the data they need, in one request, rather than being constrained by fixed server-defined endpoints.",
+    translation: "An API that lets consumers ask for exactly what they want—no more, no less—rather than receiving a fixed bundle of information and discarding 80% of it. Like ordering à la carte instead of accepting a set menu.",
+    example: "\"Migrating our mobile API to GraphQL reduced average data payload size by 65%, which measurably improved load times on low-bandwidth connections and cut our CDN costs by a third.\"",
+    impact: "GraphQL improves developer productivity, application performance, and infrastructure efficiency—while enabling different consumer applications to evolve independently without API versioning conflicts."
+  },
+  {
+    term: "WebSocket",
+    mono: "persistent full-duplex TCP",
+    category: "Software Dev",
+    def: "A communication protocol providing persistent, bidirectional, full-duplex communication channels between a client and server over a single TCP connection.",
+    translation: "A persistent, two-way connection that allows a server to push real-time updates to a user instantly—rather than the user having to repeatedly ask 'is there anything new?' every few seconds.",
+    example: "\"Our trading dashboard uses WebSockets to stream live price updates and order confirmations without page refreshes, delivering the sub-100ms responsiveness that traders require.\"",
+    impact: "WebSockets enable a category of real-time user experiences—live notifications, collaborative editing, financial dashboards—that polling-based architectures cannot deliver cost-effectively at scale."
+  },
+  {
+    term: "MLOps",
+    mono: "DevOps for ML lifecycle",
+    category: "AI/ML",
+    def: "A set of practices that combines machine learning system development (ML) with production operations (Ops) to reliably and efficiently deploy, monitor, and maintain ML models in production.",
+    translation: "The operational discipline for AI: ensuring that AI models can be tested, deployed, monitored, retrained, and replaced reliably—just as well-run software is deployed, monitored, and updated.",
+    example: "\"Our MLOps platform automates model retraining when accuracy drops below threshold, ensuring our recommendation engine stays performant without requiring manual intervention from data scientists.\"",
+    impact: "Without MLOps, organisations invest in AI models that degrade silently over time. MLOps turns AI into a managed, reliable business capability rather than a fragile, one-time experiment."
+  },
+  {
+    term: "API Gateway",
+    mono: "single entry point for APIs",
+    category: "Infrastructure",
+    def: "A server that acts as the single entry point for external API requests, handling routing, authentication, rate limiting, caching, and protocol translation.",
+    translation: "A front-door receptionist for all API traffic: it checks credentials, routes requests to the right service, enforces usage limits, and protects backend systems from being overwhelmed or exploited.",
+    example: "\"Our API gateway enforces per-partner rate limits that prevented a partner integration bug from triggering millions of unintended requests that would have destabilised our platform.\"",
+    impact: "An API gateway is essential for security, cost control, and reliability in any organisation exposing APIs to partners or third parties—providing a single point of control over all external system access."
+  },
+  {
+    term: "Containerisation",
+    mono: "Docker image",
+    category: "Cloud",
+    def: "Packaging application code and all its dependencies into a lightweight, portable, isolated container that runs consistently across any environment.",
+    translation: "Packaging software so that it runs identically on any machine or server—eliminating the infamous 'it works on my laptop' problem and enabling reliable, predictable deployments across any environment.",
+    example: "\"Containerising our application suite reduced environment-related production incidents by 78% and cut new developer onboarding time from two weeks to half a day.\"",
+    impact: "Containerisation is the foundation of modern cloud deployment. It removes environment inconsistency as a cause of production failures and dramatically accelerates every stage of the software delivery pipeline."
+  },
+  {
+    term: "Dependency Injection",
+    mono: "inversion of control",
+    category: "Software Dev",
+    def: "A design pattern where a component's dependencies are provided externally rather than instantiated internally, improving modularity, testability, and separation of concerns.",
+    translation: "A coding discipline that makes software components interchangeable and independently testable—like designing appliances with standard plugs rather than hardwiring them to a specific power source.",
+    example: "\"Adopting dependency injection across our core services reduced unit test coverage effort by 45% and enabled us to swap our legacy payment processor without any changes to business logic.\"",
+    impact: "While architectural, the business impact is tangible: code written with this discipline is dramatically cheaper to maintain, test, and extend—reducing long-term total cost of ownership."
+  },
+  {
+    term: "Shadow IT",
+    mono: "unsanctioned technology use",
+    category: "Cybersecurity",
+    def: "Information technology systems, software, or services used within an organisation without explicit IT department approval or knowledge.",
+    translation: "When employees use unapproved apps and tools—cloud storage, AI services, communication platforms—to get their work done faster, creating security and compliance risks that the business cannot see or manage.",
+    example: "\"Our shadow IT audit uncovered 47 unapproved SaaS tools holding customer data, including three that were processing personal data in violation of our GDPR commitments.\"",
+    impact: "Shadow IT is both a signal that approved tools aren't meeting business needs, and a genuine security and compliance risk. Addressing root causes is more effective than prohibition alone."
+  },
+  {
+    term: "Digital Twin",
+    mono: "virtual replica + live sync",
+    category: "Infrastructure",
+    def: "A real-time virtual model of a physical asset, system, or process that continuously receives data from its real-world counterpart for simulation, analysis, and optimisation.",
+    translation: "A live virtual replica of a physical thing—a factory, a product, an infrastructure system—that mirrors reality in real time, enabling testing, prediction, and optimisation without touching the real thing.",
+    example: "\"Our digital twin of the manufacturing line allowed engineers to simulate the impact of the proposed process change and identify a bottleneck before any physical modification was made, saving £350k in trial-and-error costs.\"",
+    impact: "Digital twins compress the risk and cost of operational change by enabling simulation before commitment. For complex physical or industrial operations, they are becoming an indispensable risk management tool."
+  },
+  {
+    term: "GDPR / Data Privacy",
+    mono: "lawful basis + consent + DSARs",
+    category: "Data",
+    def: "A regulatory framework (EU/UK GDPR) governing the collection, processing, storage, and transfer of personal data, with specific obligations for lawful basis, consent, data subject rights, and cross-border transfers.",
+    translation: "The legal framework governing how the business collects and uses people's data—with real financial penalties for non-compliance. It requires explicit justification for every piece of personal information the organisation holds.",
+    example: "\"Our new CRM onboarding flow documents the lawful basis for each data category collected, which reduces our regulatory exposure and has become a trust signal in enterprise sales conversations.\"",
+    impact: "GDPR compliance is not merely legal housekeeping: fines of up to 4% of global annual turnover, combined with reputational damage, make data privacy a board-level commercial risk."
+  },
+  {
+    term: "Anomaly Detection",
+    mono: "P(x) < threshold → alert",
+    category: "AI/ML",
+    def: "Machine learning techniques that identify patterns in data that deviate significantly from expected behaviour, used for fraud detection, cybersecurity, and operational monitoring.",
+    translation: "An AI that learns what 'normal' looks like and immediately raises an alarm when something unusual happens—whether that's a suspicious transaction, an unexpected server behaviour, or a supply chain irregularity.",
+    example: "\"Our anomaly detection model identified a new fraud pattern within 22 minutes of it emerging, allowing us to block the attack vector before losses exceeded £12,000—previously such patterns took three weeks to surface.\"",
+    impact: "Automated anomaly detection transforms reactive damage limitation into proactive protection across fraud, cybersecurity, and operational monitoring—at a scale and speed no human team can match."
+  },
+  {
+    term: "Distributed Systems",
+    mono: "nodes communicate via network",
+    category: "Infrastructure",
+    def: "A computing model where components located on different networked machines communicate and coordinate to achieve a common goal, appearing to users as a single coherent system.",
+    translation: "Large-scale systems built from many independent computers working together as one—enabling the kind of planet-scale reliability and performance that no single machine could ever provide.",
+    example: "\"Our platform's distributed architecture means that even if an entire data centre region fails, customers in other regions experience no interruption—a requirement we committed to in our enterprise SLAs.\"",
+    impact: "At scale, distributed systems are the only architecture that can provide the reliability, performance, and geographic reach that global businesses require. Understanding this helps justify the architectural complexity."
+  },
+  {
+    term: "Rate Limiting",
+    mono: "N requests/minute per client",
+    category: "Infrastructure",
+    def: "A mechanism that controls the rate at which clients can make requests to an API or service, protecting backend systems from abuse, overload, and unintentional denial of service.",
+    translation: "Throttle controls on API access: ensuring that no single user, partner, or rogue system can flood the platform with requests and degrade the experience for everyone else.",
+    example: "\"Rate limiting our partner API at 1,000 requests per minute per client prevented a poorly coded integration from consuming 40% of our platform capacity and impacting all other customers.\"",
+    impact: "Rate limiting protects the reliability and commercial fairness of shared platforms. Without it, one bad actor—intentional or accidental—can cause widespread customer impact."
+  },
+  {
+    term: "Chaos Engineering",
+    mono: "inject failure → verify resilience",
+    category: "Infrastructure",
+    def: "The practice of deliberately introducing failures and disruptions into a production or staging system to proactively identify weaknesses in resilience and recovery behaviour.",
+    translation: "Controlled stress-testing of a system by deliberately breaking things in a controlled way—to discover how it behaves under real failure conditions before those failures happen unexpectedly.",
+    example: "\"Our monthly chaos engineering exercises simulate database failures, network partitions, and dependency outages, giving us confidence that our resilience mechanisms work before we need them in a real incident.\"",
+    impact: "Organisations that practice chaos engineering discover their own weaknesses—rather than having customers discover them. It transforms resilience from a theoretical claim into a verified, tested property."
+  },
+  {
+    term: "Cognitive Load",
+    mono: "working memory × task complexity",
+    category: "Product Mgmt",
+    def: "The mental effort required to process information and complete a task within a user interface or software system, directly affecting usability and error rates.",
+    translation: "How hard your product makes users think. Every unnecessary step, confusing label, and redundant choice adds cognitive load—and users who feel overwhelmed abandon, make mistakes, or call support.",
+    example: "\"A UX audit revealed our onboarding had a cognitive load score three times higher than industry benchmarks; simplifying the flow increased completion rates from 34% to 71% within a single sprint.\"",
+    impact: "Cognitive load reduction directly correlates with conversion, adoption, and satisfaction. Investing in UX that reduces complexity is one of the highest-ROI product decisions available."
+  },
+  {
+    term: "Throughput",
+    mono: "transactions per second (TPS)",
+    category: "Infrastructure",
+    def: "The rate at which a system can successfully process and complete work units—such as requests, transactions, or messages—within a given time period.",
+    translation: "How much work a system can handle per second. Like the capacity of a highway: when throughput is exceeded, everything slows to a crawl, customers queue, and revenue is lost.",
+    example: "\"We benchmarked our payment service at 12,000 transactions per second, well above our projected Black Friday peak of 8,500, giving us a 40% safety margin without additional infrastructure.\"",
+    impact: "Throughput is a direct business metric during peak demand events. Engineering teams that cannot specify their system's throughput ceiling leave executives unable to quantify commercial risk."
+  },
+  {
+    term: "Privacy by Design",
+    mono: "data minimisation + consent + security",
+    category: "Cybersecurity",
+    def: "An approach to system and product development where data privacy protections are embedded into design from inception, rather than bolted on as an afterthought at compliance review.",
+    translation: "Building privacy protection into the architecture from day one—so the product only collects what it needs, protects what it holds, and respects user rights automatically, rather than discovering compliance gaps after launch.",
+    example: "\"Our privacy-by-design review process is incorporated into the product design stage, which eliminated eleven GDPR risks from the new customer portal before a single line of code was written.\"",
+    impact: "Retrofitting privacy controls post-launch is typically ten to twenty times more expensive than building them in. Privacy by design also demonstrably reduces regulatory risk and builds customer trust."
+  },
+  {
+    term: "Technical Roadmap",
+    mono: "time-phased architecture plan",
+    category: "Product Mgmt",
+    def: "A strategic plan documenting the intended evolution of a technology platform over time—including architectural changes, debt remediation, capability investments, and migration milestones.",
+    translation: "A credible, time-phased plan for how technology will evolve to support business strategy—making the relationship between technical investment and business outcome explicit and accountable.",
+    example: "\"Our three-year technical roadmap aligns platform investments with the commercial expansion strategy, showing stakeholders exactly which capabilities unlock which revenue opportunities and in which quarter.\"",
+    impact: "A well-articulated technical roadmap enables non-technical executives to understand, challenge, and champion technology investment—turning engineering from a cost centre into a visible strategic asset."
+  },
+  {
+    term: "Low-Code / No-Code",
+    mono: "visual builders + pre-built components",
+    category: "Product Mgmt",
+    def: "Platforms that enable application development through visual interfaces, drag-and-drop components, and pre-built connectors, reducing or eliminating the need for traditional programming.",
+    translation: "Tools that allow business users to build and automate applications without writing code—empowering operations, marketing, and finance teams to solve their own problems without queuing for engineering resources.",
+    example: "\"Our operations team built a supplier onboarding workflow in Salesforce Flow that would previously have required a six-week engineering sprint; total build time was four days, end-to-end.\"",
+    impact: "Low-code/no-code dramatically accelerates automation for business teams, reduces engineering backlog pressure, and places problem-solving capability closer to those with business domain expertise."
+  },
+  {
+    term: "Webhook",
+    mono: "HTTP callback on event",
+    category: "Software Dev",
+    def: "A mechanism by which one system automatically sends an HTTP request to a specified URL of another system when a defined event occurs, enabling real-time data push without polling.",
+    translation: "An automated notification system between applications: instead of repeatedly asking 'has anything changed?' one system proactively taps the other on the shoulder the moment something relevant happens.",
+    example: "\"When a customer's payment succeeds, our payment provider fires a webhook to our CRM, which instantly updates the account status and triggers fulfilment—no human intervention, no delay.\"",
+    impact: "Webhooks power real-time integrations between systems, eliminating the latency and cost of polling-based approaches. They are the foundation of modern, event-driven business process automation."
+  },
+  {
+    term: "Canary Release",
+    mono: "graduated traffic rollout",
+    category: "Infrastructure",
+    def: "A deployment strategy that routes a small percentage of production traffic to a new software version, gradually increasing the proportion as confidence in quality grows.",
+    translation: "Releasing new software to a carefully selected 1–5% of users first—watching closely for problems—before gradually extending to everyone. Like sending a canary into the mine before the full team follows.",
+    example: "\"Our canary release of the new recommendation engine to 2% of users revealed a memory leak that would have caused widespread outages; we rolled back in seven minutes before it reached the full user base.\"",
+    impact: "Canary releases limit the blast radius of production defects to a tiny fraction of users, transforming catastrophic outages into contained incidents detectable before real commercial damage occurs."
+  }
+];
+
+/* ══════════════════════════════════════════════════
+   STATE & INIT
+══════════════════════════════════════════════════ */
+let currentIndex = 0;
+let currentFilter = "All";
+let searchQuery = "";
+let gridFilter = "all";
+let currentView = "flash";
+let sidebarOpen = false;
+let mastered = JSON.parse(localStorage.getItem("tc_mastered") || "{}");
+let flagged  = JSON.parse(localStorage.getItem("tc_flagged")  || "{}");
+let quizMode = false;
+let sessionCards    = 0;
+let sessionMastered = 0;
+let sessionStartTime = Date.now();
+
+const CATEGORIES = [
+  { id: "AI/ML",        cls: "cat-ai",     emoji: "🤖" },
+  { id: "Cloud",        cls: "cat-cloud",  emoji: "☁️" },
+  { id: "Data",         cls: "cat-data",   emoji: "📊" },
+  { id: "Cybersecurity",cls: "cat-cyber",  emoji: "🔒" },
+  { id: "Software Dev", cls: "cat-dev",    emoji: "⚙️" },
+  { id: "Product Mgmt", cls: "cat-pm",     emoji: "🎯" },
+  { id: "Infrastructure",cls: "cat-infra", emoji: "🏗️" },
+];
+
+function getCatCls(cat) {
+  const found = CATEGORIES.find(c => c.id === cat);
+  return found ? found.cls : "cat-ai";
+}
+function getCatEmoji(cat) {
+  const found = CATEGORIES.find(c => c.id === cat);
+  return found ? found.emoji : "📌";
+}
+
+function getFiltered() {
+  return CARDS.filter(c => {
+    const matchCat = currentFilter === "All" || c.category === currentFilter;
+    const q = searchQuery.toLowerCase();
+    const matchQ = !q || c.term.toLowerCase().includes(q)
+      || c.def.toLowerCase().includes(q)
+      || c.translation.toLowerCase().includes(q)
+      || c.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+}
+
+function init() {
+  buildSidebar();
+  updateStats();
+  renderCard();
+  renderGrid();
+  initSwipe();
+  startSessionTimer();
+}
+
+/* ══════════════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════════════ */
+function buildSidebar() {
+  const container = document.getElementById("catList");
+  let html = `<button class="cat-btn ${currentFilter === "All" ? "active" : ""}" onclick="filterCategory('All')">
+    <span style="display:flex;align-items:center;gap:0.5rem"><span>📚</span> All Categories</span>
+    <span class="cat-count">${CARDS.length}</span>
+  </button>`;
+  CATEGORIES.forEach(cat => {
+    const count = CARDS.filter(c => c.category === cat.id).length;
+    html += `<button class="cat-btn ${currentFilter === cat.id ? "active" : ""} ${cat.cls}" onclick="filterCategory('${cat.id}')">
+      <span style="display:flex;align-items:center;gap:0.5rem">
+        <span class="cat-dot" style="background:var(--c);border:1px solid var(--c)"></span>
+        ${cat.emoji} ${cat.id}
+      </span>
+      <span class="cat-count">${count}</span>
+    </button>`;
+  });
+  container.innerHTML = html;
+}
+
+function updateStats() {
+  const filtered = getFiltered();
+  const masteredCount = CARDS.filter(c => mastered[c.term]).length;
+  const pct = Math.round((masteredCount / CARDS.length) * 100);
+  document.getElementById("statTotal").textContent = CARDS.length;
+  document.getElementById("statMastered").textContent = masteredCount;
+  document.getElementById("statFiltered").textContent = filtered.length;
+  document.getElementById("statPct").textContent = pct + "%";
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = `${masteredCount} of ${CARDS.length} mastered`;
+}
+
+function filterCategory(cat) {
+  currentFilter = cat;
+  currentIndex = 0;
+  buildSidebar();
+  updateStats();
+  renderCard();
+  renderGrid();
+  if (window.innerWidth <= 900) toggleSidebar();
+}
+
+/* ══════════════════════════════════════════════════
+   FLASH CARD
+══════════════════════════════════════════════════ */
+function renderCard() {
+  const filtered = getFiltered();
+  if (!filtered.length) return;
+  if (currentIndex >= filtered.length) currentIndex = 0;
+  const card = filtered[currentIndex];
+  const cls = getCatCls(card.category);
+  const emoji = getCatEmoji(card.category);
+
+  document.getElementById("cardIndex").textContent = currentIndex + 1;
+  document.getElementById("cardTotal").textContent = filtered.length;
+
+  if (quizMode) {
+    // Quiz mode: show translation on "front", term on "back"
+    document.getElementById("fCategory").textContent = "";
+    document.getElementById("fCategory").className = "";
+    document.getElementById("fTerm").textContent = "";
+    document.getElementById("fMono").textContent = "Quiz Mode — can you name this term?";
+    document.getElementById("fDef").textContent = card.translation;
+    document.getElementById("bTranslation").textContent = `${emoji} ${card.category}: ${card.term}`;
+  } else {
+    // Normal mode
+    const catEl = document.getElementById("fCategory");
+    catEl.textContent = `${emoji} ${card.category}`;
+    catEl.className = `card-tag cat-tag-style ${cls}`;
+    document.getElementById("fTerm").textContent = card.term;
+    document.getElementById("fMono").textContent = card.mono;
+    document.getElementById("fDef").textContent = card.def;
+    document.getElementById("bTranslation").textContent = card.translation;
+  }
+
+  document.getElementById("bExample").textContent = card.example;
+  document.getElementById("bImpact").textContent = card.impact;
+
+  // Master button
+  const btn = document.getElementById("masterBtn");
+  const isMastered = !!mastered[card.term];
+  btn.textContent = isMastered ? "★ Mastered" : "☆ Mark Mastered";
+  btn.classList.toggle("is-mastered", isMastered);
+
+  // Flag button
+  updateFlagBtn(card);
+
+  // Reset flip
+  document.getElementById("flipCard").classList.remove("flipped");
+}
+
+function flipCard() {
+  document.getElementById("flipCard").classList.toggle("flipped");
+}
+
+function nextCard() {
+  const filtered = getFiltered();
+  currentIndex = (currentIndex + 1) % filtered.length;
+  sessionCards++;
+  updateSessionStats();
+  slideCard("right");
+  renderCard();
+}
+
+function prevCard() {
+  const filtered = getFiltered();
+  currentIndex = (currentIndex - 1 + filtered.length) % filtered.length;
+  sessionCards++;
+  updateSessionStats();
+  slideCard("left");
+  renderCard();
+}
+
+function slideCard(dir) {
+  const el = document.getElementById("flipCard");
+  el.classList.remove("slide-right", "slide-left");
+  void el.offsetWidth; // force reflow
+  el.classList.add(dir === "right" ? "slide-right" : "slide-left");
+}
+
+function randomCard() {
+  const filtered = getFiltered();
+  let next;
+  do { next = Math.floor(Math.random() * filtered.length); } while (filtered.length > 1 && next === currentIndex);
+  currentIndex = next;
+  sessionCards++;
+  updateSessionStats();
+  renderCard();
+}
+
+function toggleMastered() {
+  const filtered = getFiltered();
+  const card = filtered[currentIndex];
+  if (mastered[card.term]) {
+    delete mastered[card.term];
+    showToast("Removed from mastered ☆");
+  } else {
+    const isFirstTime = !mastered[card.term];
+    mastered[card.term] = true;
+    showToast("Marked as mastered! ★");
+    if (isFirstTime) {
+      fireConfetti();
+      sessionMastered++;
+      updateSessionStats();
+    }
+  }
+  localStorage.setItem("tc_mastered", JSON.stringify(mastered));
+  updateStats();
+  renderCard();
+  renderGrid();
+}
+
+function speakTerm() {
+  const filtered = getFiltered();
+  if (!filtered.length) return;
+  const card = filtered[currentIndex];
+  if ('speechSynthesis' in window) {
+    const utt = new SpeechSynthesisUtterance(card.term);
+    utt.lang = 'en-GB';
+    utt.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utt);
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   GRID
+══════════════════════════════════════════════════ */
+function renderGrid() {
+  let cards = getFiltered();
+  if (gridFilter === "mastered") cards = cards.filter(c => mastered[c.term]);
+  if (gridFilter === "unmastered") cards = cards.filter(c => !mastered[c.term]);
+
+  const container = document.getElementById("cardGrid");
+  const empty = document.getElementById("emptyState");
+  const label = document.getElementById("gridResultsLabel");
+  label.textContent = `${cards.length} term${cards.length !== 1 ? "s" : ""}`;
+
+  if (!cards.length) {
+    container.style.display = "none";
+    empty.style.display = "block";
+    return;
+  }
+  container.style.display = "grid";
+  empty.style.display = "none";
+
+  container.innerHTML = cards.map((card, i) => {
+    const cls = getCatCls(card.category);
+    const emoji = getCatEmoji(card.category);
+    const isMastered = !!mastered[card.term];
+    return `<div class="mini-card ${cls} cat-left-bar ${isMastered ? "mastered-card" : ""}" onclick="jumpToCard('${card.term}')">
+      <div class="mini-term">${card.term}</div>
+      <div class="mini-def">${card.translation}</div>
+      <div class="mini-cat cat-tag-style ${cls}">${emoji} ${card.category}</div>
+    </div>`;
+  }).join("");
+}
+
+function jumpToCard(term) {
+  const filtered = getFiltered();
+  const idx = filtered.findIndex(c => c.term === term);
+  if (idx !== -1) {
+    currentIndex = idx;
+    setView("flash");
+    renderCard();
+  }
+}
+
+function setGridFilter(f) {
+  gridFilter = f;
+  document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(f === "all" ? "showAll" : f === "unmastered" ? "showUnmastered" : "showMastered").classList.add("active");
+  renderGrid();
+}
+
+/* ══════════════════════════════════════════════════
+   VIEW & THEME
+══════════════════════════════════════════════════ */
+function setView(v) {
+  currentView = v;
+  document.getElementById("flashView").style.display = v === "flash" ? "block" : "none";
+  document.getElementById("gridView").style.display = v === "grid" ? "block" : "none";
+  document.getElementById("btnFlash").style.background = v === "flash" ? "var(--accent-soft)" : "";
+  document.getElementById("btnFlash").style.color = v === "flash" ? "var(--accent)" : "";
+  document.getElementById("btnGrid").style.background = v === "grid" ? "var(--accent-soft)" : "";
+  document.getElementById("btnGrid").style.color = v === "grid" ? "var(--accent)" : "";
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "🌙" : "☀️";
+}
+
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  const sb = document.getElementById("sidebar");
+  sb.classList.toggle("open", sidebarOpen);
+}
+
+function handleSearch() {
+  searchQuery = document.getElementById("searchInput").value;
+  currentIndex = 0;
+  updateStats();
+  renderCard();
+  renderGrid();
+}
+
+function resetMastered() {
+  if (confirm("Reset all mastered progress? This cannot be undone.")) {
+    mastered = {};
+    localStorage.setItem("tc_mastered", "{}");
+    updateStats();
+    renderCard();
+    renderGrid();
+    showToast("Progress reset.");
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════════ */
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById("masterToast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+/* ══════════════════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════════════════ */
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "?" || e.key === "/") { e.preventDefault(); toggleHelp(); return; }
+  if (e.key === "Escape") { closeHelp(); return; }
+  if (currentView !== "flash") return;
+  if (e.key === "ArrowRight" || e.key === "l") nextCard();
+  if (e.key === "ArrowLeft"  || e.key === "h") prevCard();
+  if (e.key === " ") { e.preventDefault(); flipCard(); }
+  if (e.key === "r") randomCard();
+  if (e.key === "m") toggleMastered();
+  if (e.key === "s") speakTerm();
+  if (e.key === "f") toggleFlagged();
+  if (e.key === "q") toggleQuizMode();
+});
+
+/* ══════════════════════════════════════════════════
+   QUIZ MODE
+══════════════════════════════════════════════════ */
+function toggleQuizMode() {
+  quizMode = !quizMode;
+  const btn = document.getElementById("quizModeBtn");
+  btn.classList.toggle("quiz-active", quizMode);
+  btn.textContent = quizMode ? "🎯 Quiz ✓" : "🎯 Quiz";
+  document.getElementById("quizBadge").style.display = quizMode ? "inline-flex" : "none";
+  renderCard();
+  showToast(quizMode ? "Quiz Mode ON — guess the term!" : "Quiz Mode OFF");
+}
+
+/* ══════════════════════════════════════════════════
+   DIFFICULT FLAG
+══════════════════════════════════════════════════ */
+function toggleFlagged() {
+  const filtered = getFiltered();
+  if (!filtered.length) return;
+  const card = filtered[currentIndex];
+  if (flagged[card.term]) {
+    delete flagged[card.term];
+    showToast("Flag removed ⚑");
+  } else {
+    flagged[card.term] = true;
+    showToast("Flagged as difficult ⚑");
+  }
+  localStorage.setItem("tc_flagged", JSON.stringify(flagged));
+  updateFlagBtn(card);
+}
+
+function updateFlagBtn(card) {
+  if (!card) {
+    const filtered = getFiltered();
+    if (!filtered.length) return;
+    card = filtered[currentIndex];
+  }
+  const btn = document.getElementById("flagBtn");
+  if (!btn) return;
+  const isFlagged = !!flagged[card.term];
+  btn.textContent = isFlagged ? "⚑ Flagged" : "⚑ Difficult";
+  btn.classList.toggle("is-flagged", isFlagged);
+}
+
+/* ══════════════════════════════════════════════════
+   KEYBOARD HELP MODAL
+══════════════════════════════════════════════════ */
+function toggleHelp() {
+  document.getElementById("helpModal").classList.toggle("open");
+}
+function closeHelp() {
+  document.getElementById("helpModal").classList.remove("open");
+}
+
+/* ══════════════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════════════ */
+function fireConfetti() {
+  const container = document.getElementById("confettiContainer");
+  const colors = ["#5b8dee","#3ec98e","#a78bfa","#f5a623","#22d3ee","#ef5564","#fb923c","#fff"];
+  for (let i = 0; i < 70; i++) {
+    const p = document.createElement("div");
+    p.className = "confetti-piece";
+    const size = 7 + Math.random() * 9;
+    p.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      width: ${size}px;
+      height: ${size * (Math.random() > 0.5 ? 1 : 2.2)}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius: ${Math.random() > 0.5 ? "50%" : "2px"};
+      animation-delay: ${Math.random() * 0.7}s;
+      animation-duration: ${2 + Math.random() * 1.5}s;
+    `;
+    container.appendChild(p);
+    setTimeout(() => p.remove(), 4000);
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SESSION STATS
+══════════════════════════════════════════════════ */
+function updateSessionStats() {
+  const sc = document.getElementById("sessionCards");
+  const sm = document.getElementById("sessionMastered");
+  if (sc) sc.textContent = sessionCards;
+  if (sm) sm.textContent = sessionMastered;
+}
+
+function startSessionTimer() {
+  sessionStartTime = Date.now();
+  setInterval(() => {
+    const mins = Math.floor((Date.now() - sessionStartTime) / 60000);
+    const el = document.getElementById("sessionTime");
+    if (el) el.textContent = mins + "m";
+  }, 5000);
+}
+
+/* ══════════════════════════════════════════════════
+   SWIPE SUPPORT (MOBILE)
+══════════════════════════════════════════════════ */
+function initSwipe() {
+  const card = document.getElementById("flipCard");
+  let startX, startY, startTime;
+
+  card.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+  }, { passive: true });
+
+  card.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    const dt = Date.now() - startTime;
+    // Horizontal swipe: clear intent, fast enough, not a tap
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 400) {
+      e.preventDefault();
+      if (dx < 0) nextCard();
+      else prevCard();
+    }
+  });
+}
+
+/* Boot */
+init();
+</script>
+</body>
+</html>
